@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Assignment #7 - Complete</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: rgb(222, 187, 187);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+        
+        .task {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .task h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        button:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        input[type="text"],
+        input[type="email"] {
+            padding: 10px;
+            margin: 5px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            width: 250px;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        #demo-text {
+            font-size: 20px;
+            color: #764ba2;
+            margin: 10px 0;
+        }
+        
+        .styled-box {
+            padding: 20px;
+            background: #764ba2;
+            color: white;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        
+        #fade-image {
+            width: 300px;
+            border-radius: 10px;
+            margin: 10px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        #collapsible-panel {
+            background: #667eea;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 10px;
+            display: none;
+        }
+        
+        #item-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        #item-list li {
+            background: #f8f9fa;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s;
+        }
+        
+        #item-list li:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+        
+        #dynamic-image {
+            width: 250px;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+        
+        #live-output {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            min-height: 60px;
+            border: 2px dashed #667eea;
+        }
+        
+        #animate-box {
+            width: 100px;
+            height: 100px;
+            background: #764ba2;
+            border-radius: 10px;
+            position: relative;
+            margin: 20px 0;
+        }
+        
+        .accordion-item {
+            margin-bottom: 10px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .accordion-header {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        
+        .accordion-header:hover {
+            background: #5568d3;
+        }
+        
+        .accordion-content {
+            background: white;
+            padding: 15px;
+            display: none;
+            border-top: 2px solid #f8f9fa;
+        }
+        
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 jQuery Assignment #7 - Complete Solution</h1>
+        
+        <!-- PART 1: Getting Started with jQuery -->
+        <div class="section">
+            <h2>Part 1: Getting Started with jQuery</h2>
+            
+            <div class="task">
+                <h3>Task 0: Setup</h3>
+                <div class="info-box">
+                    ✅ jQuery loaded from CDN<br>
+                    ✅ $(document).ready() implemented<br>
+                    ✅ Check console for "jQuery is ready!" message
+                </div>
+            </div>
+            
+            <div class="task">
+                <h3>Task 1: Selectors & CSS</h3>
+                <p id="demo-text">This is a paragraph with ID selector</p>
+                <p class="demo-class">This paragraph uses class selector</p>
+                <div class="styled-box">This is a styled box</div>
+                <button id="change-text-btn">Change Text Content</button>
+                <button id="change-html-btn">Change HTML Content</button>
+                <button id="change-style-btn">Change Styles</button>
+            </div>
+        </div>
+        
+        <!-- PART 2: jQuery Effects -->
+        <div class="section">
+            <h2>Part 2: jQuery Effects</h2>
+            
+            <div class="task">
+                <h3>Task 2: Visibility Methods</h3>
+                <p id="visibility-text">This paragraph can be hidden and shown!</p>
+                <button id="hide-btn">Hide</button>
+                <button id="show-btn">Show</button>
+                <button id="toggle-btn">Toggle</button>
+            </div>
+            
+            <div class="task">
+                <h3>Task 3: Fade Methods</h3>
+                <img id="fade-image" src="https://picsum.photos/300/200?random=1" alt="Demo Image">
+                <br>
+                <button id="fade-in-btn">Fade In</button>
+                <button id="fade-out-btn">Fade Out</button>
+                <button id="fade-toggle-btn">Fade Toggle</button>
+            </div>
+            
+            <div class="task">
+                <h3>Task 4: Slide Methods</h3>
+                <button id="slide-toggle-btn">Toggle Panel</button>
+                <button id="slide-down-btn">Slide Down</button>
+                <button id="slide-up-btn">Slide Up</button>
+                <div id="collapsible-panel">
+                    <h4>Collapsible Panel Content</h4>
+                    <p>This panel slides up and down smoothly! 🎨</p>
+                    <p>You can add any content here that you want to show or hide.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- PART 3: DOM Manipulation -->
+        <div class="section">
+            <h2>Part 3: DOM Manipulation with jQuery</h2>
+            
+            <div class="task">
+                <h3>Task 5: Add & Remove Elements</h3>
+                <ul id="item-list">
+                    <li>Item 1</li>
+                    <li>Item 2</li>
+                    <li>Item 3</li>
+                </ul>
+                <button id="add-item-btn">Add Item (End)</button>
+                <button id="prepend-item-btn">Add Item (Start)</button>
+                <button id="remove-item-btn">Remove Last Item</button>
+            </div>
+            
+            <div class="task">
+                <h3>Task 6: Modifying Attributes</h3>
+                <img id="dynamic-image" src="https://picsum.photos/250/150?random=2" alt="Dynamic Image">
+                <br>
+                <button id="change-img-btn">Change Image</button>
+                <br><br>
+                <a id="dynamic-link" href="https://jquery.com" target="_blank">jQuery Website</a>
+                <br>
+                <button id="change-link-btn">Change Link to Google</button>
+            </div>
+            
+            <div class="task">
+                <h3>Task 7: Form Interaction</h3>
+                <form id="user-form">
+                    <input type="text" id="name-input" placeholder="Enter your name">
+                    <input type="email" id="email-input" placeholder="Enter your email">
+                </form>
+                <div id="live-output">
+                    <p><strong>Live Output:</strong></p>
+                    <p>Name: <span id="name-display">---</span></p>
+                    <p>Email: <span id="email-display">---</span></p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- PART 4: Animations -->
+        <div class="section">
+            <h2>Part 4: Animations</h2>
+            
+            <div class="task">
+                <h3>Task 8: Basic Animation</h3>
+                <div id="animate-box"></div>
+                <button id="animate-btn">Animate Box</button>
+                <button id="reset-box-btn">Reset</button>
+            </div>
+            
+            <div class="task">
+                <h3>Task 9: Sequential Animations</h3>
+                <div id="animate-box-seq" style="width: 100px; height: 100px; background: #667eea; border-radius: 10px; position: relative;"></div>
+                <button id="animate-seq-btn">Sequential Animation</button>
+            </div>
+            
+            <div class="task">
+                <h3>Task 10: Combined Animation</h3>
+                <div id="animate-box-combined" style="width: 100px; height: 100px; background: #ff6b6b; border-radius: 10px; position: relative;"></div>
+                <button id="animate-combined-btn">Combined Animation</button>
+            </div>
+        </div>
+        
+        <!-- PART 5: Mini Project -->
+        <div class="section">
+            <h2>Part 5: Mini Project</h2>
+            
+            <div class="task">
+                <h3>Task 11: Accordion Menu (Interactive Project)</h3>
+                <div id="accordion">
+                    <div class="accordion-item">
+                        <div class="accordion-header">Section 1: Introduction to jQuery</div>
+                        <div class="accordion-content">
+                            <p>jQuery is a fast, small, and feature-rich JavaScript library. It makes things like HTML document traversal and manipulation, event handling, and animation much simpler with an easy-to-use API that works across multiple browsers.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header">Section 2: jQuery Selectors</div>
+                        <div class="accordion-content">
+                            <p>jQuery selectors allow you to select and manipulate HTML elements. You can select elements by ID (#id), class (.class), or tag name (element). These selectors are based on CSS selectors.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header">Section 3: jQuery Effects & Animations</div>
+                        <div class="accordion-content">
+                            <p>jQuery provides powerful methods for creating animations and effects including hide/show, fade effects, slide effects, and custom animations using the .animate() method.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header">Section 4: DOM Manipulation</div>
+                        <div class="accordion-content">
+                            <p>With jQuery, you can easily add, remove, and modify DOM elements. Methods like append(), prepend(), remove(), and attr() make DOM manipulation straightforward and efficient.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+
+        </div>
+    </div>
+
+    <script>
+        // Task 0: Setup - Document Ready
+        $(document).ready(function() {
+            console.log("jQuery is ready!");
+            console.log("Assignment #7 - jQuery Complete Solution");
+            console.log("All tasks implemented successfully! ✅");
+            
+            // PART 1: Task 1 - Selectors & CSS
+            // Store original values
+            const originalText = $('#demo-text').text();
+            const originalHtml = $('.demo-class').html();
+            let textChanged = false;
+            let htmlChanged = false;
+            
+            $('#change-text-btn').click(function() {
+                if (!textChanged) {
+                    $('#demo-text').text('Text changed using .text() method! ✨');
+                    textChanged = true;
+                } else {
+                    $('#demo-text').text(originalText);
+                    textChanged = false;
+                }
+            });
+            
+            $('#change-html-btn').click(function() {
+                if (!htmlChanged) {
+                    $('.demo-class').html('<strong>HTML changed using .html() method!</strong> 🎯');
+                    htmlChanged = true;
+                } else {
+                    $('.demo-class').html(originalHtml);
+                    htmlChanged = false;
+                }
+            });
+            
+            $('#change-style-btn').click(function() {
+                $('.styled-box').css({
+                    'background-color': '#ff6b6b',
+                    'transform': 'scale(1.05)',
+                    'transition': 'all 0.3s'
+                });
+            });
+            
+            // PART 2: Task 2 - Visibility Methods
+            $('#hide-btn').click(function() {
+                $('#visibility-text').hide(500);
+            });
+            
+            $('#show-btn').click(function() {
+                $('#visibility-text').show(500);
+            });
+            
+            $('#toggle-btn').click(function() {
+                $('#visibility-text').toggle(500);
+            });
+            
+            // Task 3: Fade Methods
+            $('#fade-out-btn').click(function() {
+                $('#fade-image').fadeOut(1000);
+            });
+            
+            $('#fade-in-btn').click(function() {
+                $('#fade-image').fadeIn(1000);
+            });
+            
+            $('#fade-toggle-btn').click(function() {
+                $('#fade-image').fadeToggle(1000);
+            });
+            
+            // Task 4: Slide Methods
+            $('#slide-toggle-btn').click(function() {
+                $('#collapsible-panel').slideToggle(600);
+            });
+            
+            $('#slide-down-btn').click(function() {
+                $('#collapsible-panel').slideDown(600);
+            });
+            
+            $('#slide-up-btn').click(function() {
+                $('#collapsible-panel').slideUp(600);
+            });
+            
+            // PART 3: Task 5 - Add & Remove Elements
+            // Function to get the next item number based on existing items
+            function getNextItemNumber() {
+                let maxNumber = 0;
+                $('#item-list li').each(function() {
+                    let text = $(this).text();
+                    let match = text.match(/Item (\d+)/);
+                    if (match) {
+                        let num = parseInt(match[1]);
+                        if (num > maxNumber) {
+                            maxNumber = num;
+                        }
+                    }
+                });
+                return maxNumber + 1;
+            }
+            
+            $('#add-item-btn').click(function() {
+                let nextNumber = getNextItemNumber();
+                $('#item-list').append('<li>Item ' + nextNumber + '</li>');
+            });
+            
+            $('#prepend-item-btn').click(function() {
+                let nextNumber = getNextItemNumber();
+                $('#item-list').prepend('<li>Item ' + nextNumber + '</li>');
+            });
+            
+            $('#remove-item-btn').click(function() {
+                if ($('#item-list li').length > 0) {
+                    $('#item-list li:last').remove();
+                } else {
+                    alert('No items to remove!');
+                }
+            });
+            
+            // Task 6: Modifying Attributes
+            let imageState = 1;
+            $('#change-img-btn').click(function() {
+                imageState++;
+                if (imageState > 4) imageState = 1;
+                $('#dynamic-image').fadeOut(300, function() {
+                    $(this).attr('src', 'https://picsum.photos/250/150?random=' + imageState)
+                           .fadeIn(300);
+                });
+            });
+            
+            let linkChanged = false;
+            $('#change-link-btn').click(function() {
+                if (!linkChanged) {
+                    $('#dynamic-link')
+                        .attr('href', 'https://www.google.com')
+                        .text('Google Search Engine 🔍')
+                        .css('color', '#4285f4');
+                    linkChanged = true;
+                } else {
+                    $('#dynamic-link')
+                        .attr('href', 'https://jquery.com')
+                        .text('jQuery Website')
+                        .css('color', '');
+                    linkChanged = false;
+                }
+            });
+            
+            // Task 7: Form Interaction
+            $('#name-input').on('input', function() {
+                let nameValue = $(this).val();
+                $('#name-display').text(nameValue || '---');
+            });
+            
+            $('#email-input').on('input', function() {
+                let emailValue = $(this).val();
+                $('#email-display').text(emailValue || '---');
+            });
+            
+            // PART 4: Task 8 - Basic Animation
+            $('#animate-btn').click(function() {
+                $('#animate-box').animate({
+                    width: '200px',
+                    height: '200px',
+                    left: '100px'
+                }, 1000);
+            });
+            
+            $('#reset-box-btn').click(function() {
+                $('#animate-box').animate({
+                    width: '100px',
+                    height: '100px',
+                    left: '0px'
+                }, 500);
+            });
+            
+            // Task 9: Sequential Animations
+            $('#animate-seq-btn').click(function() {
+                $('#animate-box-seq')
+                    .animate({left: '300px'}, 800)      // Move right
+                    .animate({top: '100px'}, 800)        // Move down
+                    .animate({width: '50px', height: '50px'}, 600)  // Shrink
+                    .animate({left: '0px', top: '0px', width: '100px', height: '100px'}, 1000); // Return
+            });
+            
+            // Task 10: Combined Animation
+            $('#animate-combined-btn').click(function() {
+                $('#animate-box-combined').animate({
+                    opacity: '0.3',
+                    width: '250px',
+                    height: '150px',
+                    left: '200px',
+                    top: '50px'
+                }, 1500, function() {
+                    // Reset after animation
+                    $(this).animate({
+                        opacity: '1',
+                        width: '100px',
+                        height: '100px',
+                        left: '0px',
+                        top: '0px'
+                    }, 1000);
+                });
+            });
+            
+            // PART 5: Task 11 - Accordion Menu (Mini Project)
+            $('.accordion-header').click(function() {
+                // Close all other accordion items
+                $('.accordion-content').not($(this).next()).slideUp(400);
+                // Toggle current item
+                $(this).next('.accordion-content').slideToggle(400);
+            });
+        });
+    </script>
+</body>
+</html>
